@@ -1,0 +1,91 @@
+{% comment %}
+  Dynamic Collection Filter — app block for collection templates.
+  The widget fetches the collection's public products.json feed and filters
+  the product cards already rendered on the page, entirely client-side.
+  All behaviour lives in assets/dynamic-filter.js; settings are passed
+  through data attributes so the theme editor stays the source of truth.
+{% endcomment %}
+
+{% if collection %}
+  <div
+    class="dcf"
+    data-dynamic-filter
+    data-collection-handle="{{ collection.handle | escape }}"
+    data-enable-availability="{{ block.settings.enable_availability }}"
+    data-enable-price="{{ block.settings.enable_price }}"
+    data-enable-vendor="{{ block.settings.enable_vendor }}"
+    data-enable-type="{{ block.settings.enable_type }}"
+    data-enable-tags="{{ block.settings.enable_tags }}"
+    data-show-count="{{ block.settings.show_result_count }}"
+    data-max-tags="{{ block.settings.max_tags | default: 20 }}"
+    style="--dcf-accent: {{ block.settings.accent_color | default: '#008060' }};"
+    {{ block.shopify_attributes }}
+  >
+    <div class="dcf__head">
+      <span class="dcf__title">{{ block.settings.heading | default: 'Filter products' | escape }}</span>
+      <span class="dcf__count" data-dcf-count></span>
+      <button type="button" class="dcf__clear" data-dcf-clear hidden>Clear all</button>
+    </div>
+
+    <p class="dcf__status" data-dcf-status>Loading filters…</p>
+
+    <div class="dcf__groups" data-dcf-groups hidden>
+      <fieldset class="dcf__group" data-dcf-group="availability" hidden>
+        <legend>Availability</legend>
+        <label class="dcf__option">
+          <input type="checkbox" data-dcf-availability>
+          <span>In stock only</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="dcf__group" data-dcf-group="price" hidden>
+        <legend>Price</legend>
+        <div class="dcf__price">
+          <label>Min <input type="number" min="0" step="1" data-dcf-price-min></label>
+          <span aria-hidden="true">–</span>
+          <label>Max <input type="number" min="0" step="1" data-dcf-price-max></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dcf__group" data-dcf-group="vendor" hidden>
+        <legend>Vendor</legend>
+        <div data-dcf-options="vendor"></div>
+      </fieldset>
+
+      <fieldset class="dcf__group" data-dcf-group="type" hidden>
+        <legend>Product type</legend>
+        <div data-dcf-options="type"></div>
+      </fieldset>
+
+      <fieldset class="dcf__group" data-dcf-group="tags" hidden>
+        <legend>Tags</legend>
+        <div data-dcf-options="tags"></div>
+      </fieldset>
+    </div>
+
+    <p class="dcf__empty" data-dcf-empty hidden>No products match these filters.</p>
+  </div>
+{% else %}
+  <p class="dcf__hint">Dynamic Collection Filter: add this block to a collection template to enable filtering.</p>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Dynamic Collection Filter",
+  "target": "section",
+  "stylesheet": "dynamic-filter.css",
+  "javascript": "dynamic-filter.js",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Filter products" },
+    { "type": "checkbox", "id": "enable_availability", "label": "Show availability filter", "default": true },
+    { "type": "checkbox", "id": "enable_price", "label": "Show price range filter", "default": true },
+    { "type": "checkbox", "id": "enable_vendor", "label": "Show vendor filter", "default": true },
+    { "type": "checkbox", "id": "enable_type", "label": "Show product type filter", "default": true },
+    { "type": "checkbox", "id": "enable_tags", "label": "Show tags filter", "default": true },
+    { "type": "checkbox", "id": "show_result_count", "label": "Show result count", "default": true },
+    { "type": "range", "id": "max_tags", "label": "Max tags shown", "min": 0, "max": 50, "step": 1, "default": 20, "info": "0 = show all tags" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#008060" }
+  ],
+  "presets": [{ "name": "Dynamic Collection Filter" }]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+.dcf { margin: 1rem 0; }
+.dcf__head {
+  display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.dcf__title { font-weight: 600; font-size: 1.05em; }
+.dcf__count { color: #666; font-size: 0.875rem; }
+.dcf__clear {
+  margin-left: auto; background: none; border: none; padding: 0;
+  color: var(--dcf-accent, #008060); font: inherit; font-size: 0.875rem;
+  cursor: pointer; text-decoration: underline;
+}
+.dcf__status, .dcf__empty, .dcf__hint { color: #666; font-size: 0.9rem; }
+.dcf__groups {
+  display: flex; flex-wrap: wrap; gap: 1rem 2rem;
+}
+.dcf__group {
+  border: none; margin: 0; padding: 0; min-width: 10rem;
+}
+.dcf__group legend { font-weight: 600; margin-bottom: 0.35rem; padding: 0; }
+.dcf__option {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-size: 0.9rem; padding: 0.15rem 0; cursor: pointer;
+}
+.dcf__option input[type="checkbox"] { accent-color: var(--dcf-accent, #008060); }
+.dcf__price { display: flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; }
+.dcf__price input[type="number"] {
+  width: 5.5rem; padding: 0.3rem 0.4rem;
+  border: 1px solid #ccc; border-radius: 0.375rem; font: inherit;
+}
+.dcf__price input[type="number"]:focus {
+  outline: 2px solid var(--dcf-accent, #008060); outline-offset: 1px;
+}

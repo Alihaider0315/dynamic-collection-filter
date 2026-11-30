@@ -1,0 +1,41 @@
+# This file stores configurations for your Shopify app.
+
+# client_id is intentionally EMPTY: the Partner app for Dynamic Collection
+# Filter has not been created yet. Run `shopify app config link` (or paste the
+# client_id from the Partner Dashboard) before `shopify app dev` / deploy.
+client_id = "04efe5bc47f474e7bbb661091a66f8ba"
+name = "Dynamic Collection Filter"
+embedded = true
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+# The filter widget works entirely on public storefront data (products.json),
+# so the admin only needs read_products for future product-aware features.
+scopes = "read_products"
+
+[webhooks]
+api_version = "2024-10"
+
+  # Handled by: /app/routes/webhooks.app.uninstalled.tsx
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = ["app/uninstalled"]
+
+  # Handled by: /app/routes/webhooks.app.scopes_update.tsx
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  # Mandatory compliance topic for public apps only
+  # See: https://shopify.dev/docs/apps/build/privacy-law-compliance
+  # [[webhooks.subscriptions]]
+  # uri = "/webhooks/customers/data_request"
+  # compliance_topics = ["customers/data_request"]
+
+  # [[webhooks.subscriptions]]
+  # uri = "/webhooks/customers/redact"
+  # compliance_topics = ["customers/redact"]
+
+  # [[webhooks.subscriptions]]
+  # uri = "/webhooks/shop/redact"
+  # compliance_topics = ["shop/redact"]

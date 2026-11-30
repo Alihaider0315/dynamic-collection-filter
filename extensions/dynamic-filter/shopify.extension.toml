@@ -1,0 +1,14 @@
+api_version = "2024-10"
+
+[[extensions]]
+name = "Dynamic Collection Filter"
+handle = "dynamic-filter"
+type = "theme"
+uid = "dynamic-filter-00000000-0000-4000-8000-000000000001"
+description = "Adds dynamic, no-reload filtering (availability, price, vendor, product type, tags) to collection pages."
+
+  [[extensions.targeting]]
+  target = "section"
+
+  [extensions.capabilities]
+  block_templates = ["collection"]
