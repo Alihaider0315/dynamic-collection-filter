@@ -12,6 +12,7 @@
     data-dynamic-filter
     data-collection-handle="{{ collection.handle | escape }}"
     data-enable-availability="{{ block.settings.enable_availability }}"
+    data-enable-sale="{{ block.settings.enable_sale }}"
     data-enable-price="{{ block.settings.enable_price }}"
     data-enable-vendor="{{ block.settings.enable_vendor }}"
     data-enable-type="{{ block.settings.enable_type }}"
@@ -35,6 +36,14 @@
         <label class="dcf__option">
           <input type="checkbox" data-dcf-availability>
           <span>In stock only</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="dcf__group" data-dcf-group="sale" hidden>
+        <legend>Sale</legend>
+        <label class="dcf__option">
+          <input type="checkbox" data-dcf-sale>
+          <span>On sale only</span>
         </label>
       </fieldset>
 
@@ -78,6 +87,7 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Filter products" },
     { "type": "checkbox", "id": "enable_availability", "label": "Show availability filter", "default": true },
+    { "type": "checkbox", "id": "enable_sale", "label": "Show on-sale filter", "default": true },
     { "type": "checkbox", "id": "enable_price", "label": "Show price range filter", "default": true },
     { "type": "checkbox", "id": "enable_vendor", "label": "Show vendor filter", "default": true },
     { "type": "checkbox", "id": "enable_type", "label": "Show product type filter", "default": true },

@@ -50,6 +50,10 @@
       available: (p.variants || []).some(function (v) {
         return v.available;
       }),
+      onSale: (p.variants || []).some(function (v) {
+        var compare = parseFloat(v.compare_at_price);
+        return !isNaN(compare) && compare > parseFloat(v.price);
+      }),
       minPrice: prices.length ? Math.min.apply(null, prices) : 0,
       maxPrice: prices.length ? Math.max.apply(null, prices) : 0,
       vendor: p.vendor || "",
@@ -131,6 +135,7 @@
 
     var enabled = {
       availability: root.getAttribute("data-enable-availability") === "true",
+      sale: root.getAttribute("data-enable-sale") === "true",
       price: root.getAttribute("data-enable-price") === "true",
       vendor: root.getAttribute("data-enable-vendor") === "true",
       type: root.getAttribute("data-enable-type") === "true",
@@ -194,6 +199,9 @@
           var inStockOnly = enabled.availability
             ? root.querySelector("[data-dcf-availability]").checked
             : false;
+          var onSaleOnly = enabled.sale
+            ? root.querySelector("[data-dcf-sale]").checked
+            : false;
           var minRaw = enabled.price
             ? root.querySelector("[data-dcf-price-min]").value
             : "";
@@ -207,6 +215,7 @@
           var tags = enabled.tags ? selected("tags") : [];
           var anyActive =
             inStockOnly ||
+            onSaleOnly ||
             min !== null ||
             max !== null ||
             vendors.length ||
@@ -219,6 +228,7 @@
             var show = true;
             if (p) {
               if (inStockOnly && !p.available) show = false;
+              if (show && onSaleOnly && !p.onSale) show = false;
               if (show && min !== null && p.maxPrice < min) show = false;
               if (show && max !== null && p.minPrice > max) show = false;
               if (show && vendors.length && vendors.indexOf(p.vendor) === -1)
